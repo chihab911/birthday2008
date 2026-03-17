@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyeux Anniversaire ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3, #fad0c4);
+  text-align: center;
+  color: white;
+}
+
+/* Title */
+h1 {
+  margin-top: 20%;
+  font-size: 2.8em;
+  animation: fadeIn 2s ease-in-out;
+}
+
+/* Button */
+button {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 30px;
+  background: #ff4b5c;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ff1e3c;
+  transform: scale(1.1);
+}
+
+/* Message */
+#message {
+  display: none;
+  margin-top: 20px;
+  font-size: 1.3em;
+  animation: fadeIn 2s;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+/* Hearts */
+.heart {
+  position: absolute;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(100vh) scale(1);}
+  100% {transform: translateY(-10vh) scale(1.5);}
+}
+
+/* Confetti */
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  opacity: 0.7;
+  animation: fall 4s linear infinite;
+}
+
+@keyframes fall {
+  0% {transform: translateY(-10vh);}
+  100% {transform: translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Joyeux Anniversaire Soudjoud 💖</h1>
+
+<button onclick="surprise()">Clique ici 💌</button>
+
+<div id="message">
+  Mon amour ❤️<br><br>
+  Tu es mon bonheur, mon cœur, ma vie 💕<br>
+  Je t’aime plus que tout 💖<br><br>
+  Joyeux anniversaire ma princesse 👑
+</div>
+
+<!-- موسيقى -->
+<audio id="music">
+  <source src="https://cdn.pixabay.com/audio/2023/03/27/audio_5f9a0b0f2d.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+// Surprise button
+function surprise() {
+  document.getElementById("message").style.display = "block";
+  document.getElementById("music").play();
+}
+
+// Hearts effect
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (20 + Math.random() * 20) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}, 300);
+
+// Confetti effect
+setInterval(() => {
+  for (let i = 0; i < 20; i++) {
+    let conf = document.createElement("div");
+    conf.className = "confetti";
+    conf.style.left = Math.random() * 100 + "vw";
+    conf.style.background = `hsl(${Math.random()*360},100%,70%)`;
+    conf.style.animationDuration = (3 + Math.random() * 2) + "s";
+    document.body.appendChild(conf);
+
+    setTimeout(() => conf.remove(), 5000);
+  }
+}, 1000);
+
+</script>
+
+</body>
+</html>
